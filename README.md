@@ -2,9 +2,20 @@
 
 [![CI](https://github.com/MZYXPLX/ai-visibility-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/MZYXPLX/ai-visibility-engine/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Measures how visible a brand is in AI answer engines (ChatGPT, Gemini, Perplexity). Given a brand, its competitors
-and a set of buyer questions, it asks the engines those questions with web search on, stores every answer, and
-reports:
+**Find out whether ChatGPT, Gemini and Perplexity recommend your business, or your competitors.**
+
+Buyers now ask AI assistants "who does the best banner printing in Melbourne?" before they ever open a search
+engine. This engine asks the assistants those questions for you, with web search on, stores every answer and turns
+them into numbers a business can act on.
+
+## In production
+
+Built for [Vivid Ads](https://www.vividads.com.au/), an Australian print and signage company, which runs it with
+its own API keys against all three engines. The team uses the reports to see where competitors are recommended
+instead of them and which websites the assistants cite, then fixes those gaps. Vivid Ads reported about
+USD 18,000 in additional revenue in a single month from acting on its findings.
+
+## What it reports
 
 - **Is the brand mentioned, and how high?** Mention rate and average position.
 - **Which competitors appear instead?** Share of voice.
@@ -12,28 +23,53 @@ reports:
 - **What is the tone toward the brand?** Sentiment breakdown.
 - **What changed since the last scan?**
 
-It is a backend for AI agents and other systems: a REST API (with an OpenAPI spec) and an MCP server, over one
-Postgres database. It is multi-brand; nothing is hard-coded to one business. There is no UI.
+Every result starts with a one-line summary, followed by the full JSON. This one is from the built-in mock engine,
+which is why it is labelled `MOCK DATA`:
+
+```text
+MOCK DATA: Scan #2: mentioned in 80% of 10 answers (+20 pts vs scan #1), avg position 1.75, own site cited in 70%, share of voice 32%.
+```
+
+## How it works
+
+1. **Set up a brand:** its name, domains, competitors and the questions its buyers ask.
+2. **Estimate, then scan:** the engine prices the scan first and refuses to start one above the cost cap.
+3. **Ask the engines:** each question goes to OpenAI, Gemini and Perplexity with web search on. A database-backed
+   job queue handles retries and recovers jobs from a crashed process.
+4. **Extract:** deterministic matching finds the brand, competitors and cited domains in each answer. An optional
+   LLM judge adds mention order and sentiment.
+5. **Report:** metrics per scan and per engine, with the change against the previous scan.
+
+It is a backend for AI agents and other systems: a REST API (with an OpenAPI spec) and an MCP server with the same
+13 operations, over one Postgres database. It is multi-brand; nothing is hard-coded to one business. There is no UI.
+
+## Built to be trusted with real money
+
+- **A hard cost cap.** A scan is estimated before it runs and stopped mid-run if real spend reaches the limit.
+- **No silent guesses.** Brand and citation detection is deterministic code. The LLM judge is optional and its
+  failures are counted, not hidden.
+- **Mock data is always labelled**, so an agent can never pass a test run off as a real result.
+- **145 tests in CI**, covering the metrics maths, each provider adapter, the queue and the full REST and MCP flows.
+- **Every design decision is written down** with its reasons and alternatives in [DECISIONS.md](DECISIONS.md).
 
 | Read next                                    | For                                                                    |
 | -------------------------------------------- | ---------------------------------------------------------------------- |
-| [docs/handover.md](docs/handover.md)         | What was and wasn't verified, the first live test, running costs       |
 | [docs/agents.md](docs/agents.md)             | The agent workflow with example tool calls and responses               |
 | [docs/metrics.md](docs/metrics.md)           | What each metric means, and its limits                                 |
 | [docs/architecture.md](docs/architecture.md) | Modules, and how a scan flows through them                             |
 | [docs/extending.md](docs/extending.md)       | Adding a provider, a tool, a metric, or a "later" feature (start here) |
+| [docs/handover.md](docs/handover.md)         | What was verified during the build, the smoke test, running costs      |
 | [DECISIONS.md](DECISIONS.md)                 | Every design decision, with the reasons and alternatives               |
 
-> **Live provider calls have not been tested yet.** The OpenAI, Gemini and Perplexity adapters were built from the
-> providers' official docs and tested against fixtures; run `npm run smoke` with real keys first. See
-> [docs/handover.md](docs/handover.md).
+> Provider APIs change. After changing a model or a provider key, run `npm run smoke` (one real question per
+> engine) before a full scan.
 
 ## Quick start with Docker
 
 Needs Docker with Compose. This starts the app and Postgres; migrations run automatically.
 
 ```bash
-git clone <repo-url> ai-visibility-engine && cd ai-visibility-engine
+git clone https://github.com/MZYXPLX/ai-visibility-engine.git && cd ai-visibility-engine
 cp .env.example .env
 # Edit .env: set API_KEY (16+ characters) and the provider keys you have.
 # To try it with no keys at all, also set ENGINES=mock and EXTRACTOR_PROVIDER=mock.
