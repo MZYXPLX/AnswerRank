@@ -33,7 +33,7 @@ export function createLogger(level: string, destination: 'stdout' | 'stderr' = '
     {
       level,
       redact: { paths: REDACT_PATHS, censor: '[redacted]' },
-      base: { service: 'ai-visibility-engine' },
+      base: { service: 'answerrank' },
     },
     pino.destination(destination === 'stderr' ? 2 : 1),
   );

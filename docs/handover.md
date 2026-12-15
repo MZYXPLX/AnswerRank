@@ -1,6 +1,6 @@
 # Handover
 
-This document is for the Vivid Ads team and their agents taking over the AI Visibility Engine MVP. It says
+This document is for the Vivid Ads team and their agents taking over the AnswerRank MVP. It says
 plainly what was verified during the build, what was **not**, how to run the first live test, what it costs to run,
 and where to look when something fails.
 
@@ -118,7 +118,7 @@ This was run on 2026-12-01 with every step passing, and can be repeated after an
 (PowerShell), from an empty folder:
 
 ```powershell
-git clone "C:\Claude Shenanigans\ai-visibility-engine" ave-fresh
+git clone https://github.com/MZYXPLX/AnswerRank.git ave-fresh
 cd ave-fresh
 ```
 
@@ -184,7 +184,7 @@ On Linux the same steps are `cp .env.example .env` (then edit it), `docker compo
 With the server running on the mock engine (`npm run dev` or `docker compose up`), connect Claude Code:
 
 ```bash
-claude mcp add --transport http ai-visibility http://localhost:3000/mcp --header "Authorization: Bearer <API_KEY>"
+claude mcp add --transport http answerrank http://localhost:3000/mcp --header "Authorization: Bearer <API_KEY>"
 ```
 
 Then ask it to follow the workflow in [agents.md](agents.md): "List the brands, estimate a scan for Vivid Ads, run

@@ -68,7 +68,7 @@ describe('MCP over HTTP: auth and transport', () => {
     expect(await ok.json()).toMatchObject({
       jsonrpc: '2.0',
       id: 1,
-      result: { serverInfo: { name: 'ai-visibility-engine' } },
+      result: { serverInfo: { name: 'answerrank' } },
     });
 
     const get = await fetch(url, { method: 'GET', headers: authed });

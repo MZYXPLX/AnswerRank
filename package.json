@@ -1,5 +1,5 @@
 {
-  "name": "ai-visibility-engine",
+  "name": "answerrank",
   "version": "0.1.0",
   "description": "Measures how visible a brand is in AI answer engines (ChatGPT, Gemini, Perplexity).",
   "private": true,

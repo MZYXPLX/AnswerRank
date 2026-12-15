@@ -1,6 +1,6 @@
-# AI Visibility Engine
+# AnswerRank
 
-[![CI](https://github.com/MZYXPLX/ai-visibility-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/MZYXPLX/ai-visibility-engine/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/MZYXPLX/AnswerRank/actions/workflows/ci.yml/badge.svg)](https://github.com/MZYXPLX/AnswerRank/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Find out whether ChatGPT, Gemini and Perplexity recommend your business, or your competitors.**
 
@@ -69,7 +69,7 @@ It is a backend for AI agents and other systems: a REST API (with an OpenAPI spe
 Needs Docker with Compose. This starts the app and Postgres; migrations run automatically.
 
 ```bash
-git clone https://github.com/MZYXPLX/ai-visibility-engine.git && cd ai-visibility-engine
+git clone https://github.com/MZYXPLX/AnswerRank.git && cd AnswerRank
 cp .env.example .env
 # Edit .env: set API_KEY (16+ characters) and the provider keys you have.
 # To try it with no keys at all, also set ENGINES=mock and EXTRACTOR_PROVIDER=mock.
@@ -215,7 +215,7 @@ The server (`npm run dev` or `docker compose up`) serves MCP at `/mcp`, with the
 Claude Code:
 
 ```bash
-claude mcp add --transport http ai-visibility http://localhost:3000/mcp --header "Authorization: Bearer <API_KEY>"
+claude mcp add --transport http answerrank http://localhost:3000/mcp --header "Authorization: Bearer <API_KEY>"
 ```
 
 Other clients that take a JSON config (for example a project `.mcp.json`):
@@ -223,7 +223,7 @@ Other clients that take a JSON config (for example a project `.mcp.json`):
 ```json
 {
   "mcpServers": {
-    "ai-visibility": {
+    "answerrank": {
       "type": "http",
       "url": "http://localhost:3000/mcp",
       "headers": { "Authorization": "Bearer <API_KEY>" }
@@ -238,15 +238,15 @@ The agent starts the engine itself; no server, port or API key is needed. Build 
 
 ```bash
 claude mcp add --env ENGINES=mock --env EXTRACTOR_PROVIDER=mock --env DATABASE_URL=pglite://./data/pglite-stdio \
-  --transport stdio ai-visibility-stdio -- node /path/to/ai-visibility-engine/dist/cli/mcp-stdio.js
+  --transport stdio answerrank-stdio -- node /path/to/answerrank/dist/cli/mcp-stdio.js
 ```
 
 ```json
 {
   "mcpServers": {
-    "ai-visibility-stdio": {
+    "answerrank-stdio": {
       "command": "node",
-      "args": ["/path/to/ai-visibility-engine/dist/cli/mcp-stdio.js"],
+      "args": ["/path/to/answerrank/dist/cli/mcp-stdio.js"],
       "env": { "DATABASE_URL": "pglite://./data/pglite-stdio" }
     }
   }

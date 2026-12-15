@@ -17,7 +17,7 @@ import type { AppContext } from '../context.js';
 import { AppError } from '../errors.js';
 import { OPERATIONS, type Operation } from '../operations/index.js';
 
-export const MCP_SERVER_NAME = 'ai-visibility-engine';
+export const MCP_SERVER_NAME = 'answerrank';
 export const MCP_SERVER_VERSION = '0.1.0';
 
 /** Sent to the agent when it connects: the workflow in a few lines. */

@@ -76,7 +76,7 @@ async function registerDocs(app: FastifyInstance): Promise<void> {
   await app.register(swagger, {
     openapi: {
       info: {
-        title: 'AI Visibility Engine',
+        title: 'AnswerRank',
         description:
           'Measures how visible a brand is in AI answer engines. Every /v1 route needs `Authorization: Bearer <API_KEY>`.',
         version: '0.1.0',
