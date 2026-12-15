@@ -1,5 +1,7 @@
 # AI Visibility Engine
 
+[![CI](https://github.com/MZYXPLX/ai-visibility-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/MZYXPLX/ai-visibility-engine/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Measures how visible a brand is in AI answer engines (ChatGPT, Gemini, Perplexity). Given a brand, its competitors
 and a set of buyer questions, it asks the engines those questions with web search on, stores every answer, and
 reports:
@@ -281,3 +283,7 @@ docs/           agents, architecture, extending, handover, metrics
 
 Out of scope by design: dashboards or any UI, and integrations with Shopify, Google Analytics, Search Console, Yotpo,
 Google Business Profile or Merchant Center. Those belong to the systems that call this engine.
+
+## Licence
+
+[MIT](LICENSE).
